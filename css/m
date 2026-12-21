@@ -1,0 +1,246 @@
+:root {
+  --blue: #1976c9;
+  --blue2: #eaf5ff;
+  --line: #b8dcff;
+  --ink: #092653;
+  --green: #dff8ef;
+  --red: #f20d16;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-image: url('https://rab-8.github.io/images/SRB-1.jpg');
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  margin: 0;
+  height: 100vh;
+}
+
+.app {
+  background-color: rgba(0, 0, 0, 0.5);
+  max-width: 1100px;
+  margin: auto;
+  border: 2px solid yellow;
+  border-radius: 14px;
+  padding: 14px;
+  backdrop-filter: blur(3px);
+  box-shadow: 0 5px 22px #0a4a8110;
+}
+
+h1 {
+  background-color: rgba(0, 0, 0, 0.4);
+  color: yellow;
+  margin: 0 0 14px;
+  font-size: clamp(25px, 4.4vw, 48px);
+   font-family: 'khalid-bin-olid';
+   font-weight: 400;
+  text-align: center;
+  backdrop-filter: blur(3);
+  border-radius: 10px;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.control {
+  background-color: rgba(0, 0, 0, 0.5);
+  font-family: 'solaiman-lipi';
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+  backdrop-filter: blur(3);
+}
+
+label {
+  color: white;
+  display: block;
+  font-weight: 700;
+  font-size: clamp(17px, 2.6vw, 25px);
+  margin-bottom: 2px;
+}
+
+input, select {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: yellow;
+  border-color: yellow;
+  font: inherit;
+  font-size: clamp(17px, 2.5vw, 24px);
+  width: 100%;
+  min-width: 0;
+  padding: 5px 10px;
+  backdrop-filter: blur(3);
+  border: 1px solid yellow;
+  border-radius: 8px;
+}
+
+.table-wrap {
+  ackground-color: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(3px);
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 590px;
+  font-family: 'solaiman-lipi';
+}
+
+th {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  font-size: clamp(15px, 2.2vw, 23px);
+  padding: 11px 8px;
+  backdrop-filter: blur(3);
+}
+
+td {
+  border-top: 1px solid #d2e8fc;
+  padding: 9px 10px;
+  font-size: clamp(17px, 2.5vw, 24px);
+  text-shadow: 1px 1px 5px white;
+}
+
+td:first-child {
+  font-weight: 700;
+}
+
+td input {
+  background-color: rgba(0, 0, 0, 0.7);
+  border-color: yellow;
+}
+
+.qty {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: rgba(119, 136, 153);
+  cursor: grab;
+}
+
+.price {
+  color: red;
+  font-weight: bold;
+}
+
+.amount {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  border: 1px solid yellow;
+  font-weight: 700;
+  border-radius: 7px;
+  padding: 8px;
+  text-shadow: none;
+}
+
+.total {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: green;
+  color: yellow;
+  font-family: 'solaiman-lipi';
+  border: 1px solid #a5ebd5;
+  border-radius: 10px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 14px;
+  font-size: clamp(19px, 3.5vw, 34px);
+  font-weight: 800;
+}
+
+.total-value {
+  background-color: red;
+  color: white;
+  font-family: 'solaiman-lipi';
+  border-radius: 9px;
+  padding: 8px 18px;
+  min-width: 180px;
+  text-align: center;
+}
+
+.hint {
+  color: yellow;
+  margin: 10px 2px 0;
+  font-size: 14px;
+  font-family: 'solaiman-lipi';
+}
+
+@media (max-width: 650px) {
+  body {
+    padding: 6px;
+  }
+
+  .app {
+    padding: 8px;
+  }
+
+  .controls {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .control {
+    padding: 9px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+  
+  table {
+    min-width: 300px;
+  }
+
+  th:nth-child(1) {
+    width: 50px;
+  }
+
+  th:nth-child(2) {
+    width: 50px;
+  }
+
+  th:nth-child(3) {
+    width: 50px;
+  }
+
+  th:nth-child(4) {
+    width: 70px;
+  }
+
+  .qty {
+    width: 70px;
+    padding: 4px;
+  }
+
+  .price {
+    width: 70px;
+    padding: 4px;
+  }
+
+  .amount {
+    width: 70px;
+    padding: 4px;
+  }
+
+  .total {
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .total-value {
+    width: 100%;
+    min-width: 0;
+  }
+}
