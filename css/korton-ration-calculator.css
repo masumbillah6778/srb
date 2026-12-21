@@ -38,7 +38,7 @@ h1 {
   background-color: rgba(0, 0, 0, 0.4);
   color: yellow;
   margin: 0 0 14px;
-  font-size: clamp(25px, 4.4vw, 48px);
+  font-size: clamp(25px, 4.4vw, 50px);
    font-family: 'khalid-bin-olid';
    font-weight: 400;
   text-align: center;
@@ -66,7 +66,7 @@ label {
   color: white;
   display: block;
   font-weight: 700;
-  font-size: clamp(17px, 2.6vw, 20px);
+  font-size: clamp(17px, 2.6vw, 15px);
   margin-bottom: 2px;
 }
 
@@ -75,7 +75,7 @@ input, select {
   color: yellow;
   border-color: yellow;
   font: inherit;
-  font-size: clamp(17px, 2.5vw, 20px);
+  font-size: clamp(17px, 2.5vw, 15px);
   width: 100%;
   min-width: 0;
   padding: 5px 10px;
@@ -102,7 +102,7 @@ table {
 th {
   background-color: rgba(0, 0, 0, 0.7);
   color: white;
-  font-size: clamp(15px, 2.2vw, 20px);
+  font-size: clamp(15px, 2.2vw, 15px);
   padding: 11px 8px;
   backdrop-filter: blur(3);
 }
@@ -110,7 +110,7 @@ th {
 td {
   border-top: 1px solid #d2e8fc;
   padding: 9px 10px;
-  font-size: clamp(17px, 2.5vw, 20px);
+  font-size: clamp(17px, 2.5vw, 15px);
   text-shadow: 1px 1px 5px white;
 }
 
@@ -156,7 +156,7 @@ td input {
   justify-content: flex-end;
   align-items: center;
   gap: 14px;
-  font-size: clamp(19px, 3.5vw, 20px);
+  font-size: clamp(19px, 3.5vw, 15px);
   font-weight: 800;
 }
 
@@ -240,7 +240,7 @@ td input {
     align-items: center;
     gap: 8px;
     white-space: nowrap;
-    font-size: 19px;
+    font-size: 15px;
   }
 
   .total-value {
