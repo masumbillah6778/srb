@@ -179,6 +179,7 @@ body {
 }
 
 .table-row > div:nth-child(2) {
+  color: red;
   font-weight: bold;
 }
 
