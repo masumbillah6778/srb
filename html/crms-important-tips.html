@@ -158,6 +158,8 @@ body {
     justify-content: center;
     color: white;
     font-size: 21px;
+    font-variant-numeric: bengali;
+    font-feature-settings: "lnum";
     background: linear-gradient(135deg, #1689ff, #0044b5);
     border-radius: 10px;
 }
@@ -471,7 +473,7 @@ function renderOptions() {
 
         const serial = document.createElement("span");
         serial.className = "serial";
-        serial.textContent = index + 1;
+        serial.textContent = (index + 1).toLocaleString('bn-BD');
 
         serialCell.appendChild(serial);
 
