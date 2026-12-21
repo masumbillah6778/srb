@@ -7,7 +7,7 @@
     const links = [
       { title: "এসআরবি - ৮ ফোনবুক", url: "https://masumbillah6778.github.io/srb-8-phonebook/index.html", theme: "coral", icon: "home" },
       { title: "বদলী সদস্যদের তালিকা", url: "https://masumbillah6778.github.io/srb/html/transfer-member.html", theme: "blue", icon: "dashboard" },
-      { title: "বকেয়া রেশন ক্যালকুলেটর", url: "https://masumbillah6778.github.io/html/ration-bokeya-calculator.html", theme: "green", icon: "search" },
+      { title: "কর্তন রেশন ক্যালকুলেটর", url: "https://masumbillah6778.github.io/srb/html/korton-ration-calculator.html", theme: "green", icon: "search" },
       { title: "বয়স নির্ণয়কারী ক্যালকুলেটরে", url: "https://masumbillah6778.github.io/html/age-calculator.html", theme: "purple", icon: "settings" },
       { title: "CRMS এর গুরুত্বপূর্ণ অপশন", url: "https://masumbillah6778.github.io/srb/html/crms-important-tips.html", theme: "orange", icon: "users" },
       { title: "আপডেট চলছে", url: "#", theme: "teal", icon: "download" },
