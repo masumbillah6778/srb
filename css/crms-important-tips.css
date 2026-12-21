@@ -178,6 +178,10 @@ body {
   justify-content: center;
 }
 
+.table-row > div:nth-child(2) {
+  font-weight: bold;
+}
+
 .serial {
   width: 45px;
   height: 45px;
@@ -328,6 +332,12 @@ mark {
     transform: scale(1.06);
   }
 }
+
+
+
+
+
+
 
 /* MOBILE */
 
