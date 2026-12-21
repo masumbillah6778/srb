@@ -66,7 +66,7 @@ label {
   color: white;
   display: block;
   font-weight: 700;
-  font-size: clamp(17px, 2.6vw, 25px);
+  font-size: clamp(17px, 2.6vw, 20px);
   margin-bottom: 2px;
 }
 
@@ -75,7 +75,7 @@ input, select {
   color: yellow;
   border-color: yellow;
   font: inherit;
-  font-size: clamp(17px, 2.5vw, 24px);
+  font-size: clamp(17px, 2.5vw, 20px);
   width: 100%;
   min-width: 0;
   padding: 5px 10px;
@@ -156,7 +156,7 @@ td input {
   justify-content: flex-end;
   align-items: center;
   gap: 14px;
-  font-size: clamp(19px, 3.5vw, 34px);
+  font-size: clamp(19px, 3.5vw, 20px);
   font-weight: 800;
 }
 
