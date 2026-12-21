@@ -26,7 +26,7 @@
       users: "https://masumbillah6778.github.io/images/icon/bd-police.png",
       download: "https://example.com/download.png",
       globe: "https://example.com/globe.png",
-      mail: "https://example.com/mail.png",
+      mail: "https://masumbillah6778.github.io/images/icon/bd-police.png",
       phone: "https://rab-8.github.io/images/call.png"
     };
 
