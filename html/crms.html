@@ -1,0 +1,658 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SRMS গুরুত্বপূর্ণ অপশন">
+<title>SRMS</title>
+
+<link rel="stylesheet" href="https://masumbillah6778.github.io/fonts/bangla/bangla-custom-font.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, "Noto Sans Bengali", sans-serif;
+    background: #edf5ff;
+    color: #102c52;
+}
+
+.container {
+    width: 100%;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    overflow: hidden;
+}
+
+/* HEADER */
+
+.header {
+    min-height: 95px;
+    background: linear-gradient(120deg, #003aab, #087de5);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 15px;
+    color: white;
+    box-shadow: 0 4px 12px #0065ce35;
+    border-bottom: 4px solid #00d5ff;
+}
+
+.logo {
+    font-size: 35px;
+    font-weight: bold;
+    border-right: 3px solid white;
+    padding-right: 18px;
+}
+
+.subtitle {
+    font-size: 23px;
+    font-weight: bold;
+    color: #ffed00;
+    text-align: center;
+}
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    min-height: 60px;
+}
+
+.search-input {
+    flex: 1;
+    min-width: 0;
+    border: 2px solid #388bff;
+    border-radius: 15px;
+    background: white;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    box-shadow: 0 3px 8px #0065ce18;
+}
+
+.search-input i {
+    font-size: 25px;
+    color: #0754a8;
+}
+
+.search-input input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    font-size: 19px;
+    font-family: inherit;
+    color: #12365e;
+    background: transparent;
+}
+
+.search-input input::placeholder {
+    color: #929bb1;
+}
+
+.search-btn {
+    border: none;
+    border-radius: 15px;
+    padding: 0 22px;
+    background: linear-gradient(120deg, #0062d5, #087ff0);
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* TABLE */
+
+.table-box {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid #3989ed;
+    border-radius: 16px;
+    overflow: hidden;
+    background: white;
+}
+
+.table-head,
+.table-row {
+    display: grid;
+    grid-template-columns: 82px 30% 1fr;
+}
+
+.table-head {
+    flex-shrink: 0;
+    background: linear-gradient(120deg, #00409e, #086bc5);
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.table-head div {
+    padding: 13px 8px;
+    border-right: 2px solid #ffffff80;
+}
+
+.table-head div:last-child {
+    border-right: none;
+}
+
+.scroll-area {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.table-row {
+    border-bottom: 1px solid #b8cde9;
+    font-size: 18px;
+    line-height: 1.65;
+}
+
+.table-row:nth-child(odd) {
+    background: #e6efff;
+}
+
+.table-row:nth-child(even) {
+    background: #ffffff;
+}
+
+.table-row > div {
+    padding: 10px 12px;
+    border-right: 1px solid #b8cde9;
+    display: flex;
+    align-items: center;
+    overflow-wrap: anywhere;
+}
+
+.table-row > div:last-child {
+    border-right: none;
+}
+
+.table-row > div:first-child {
+    justify-content: center;
+}
+
+.serial {
+    width: 37px;
+    height: 37px;
+    border-radius: 50%;
+    background: #d4edff;
+    color: #00459f;
+    font-size: 20px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* SEARCH HIGHLIGHT */
+
+mark {
+    background: #ffeb3b;
+    color: #111;
+    padding: 1px 2px;
+    border-radius: 3px;
+    font-weight: bold;
+    box-shadow: 0 0 0 1px #f3ca00;
+}
+
+.no-result {
+    padding: 30px 10px;
+    text-align: center;
+    color: #d12b2b;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+/* FOOTER */
+
+.footer {
+    min-height: 65px;
+    flex-shrink: 0;
+    background: linear-gradient(120deg, #0039a6, #075fd1);
+    border-top: 4px solid #00c8ff;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    padding: 10px;
+}
+
+.footer span {
+    animation: footerGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes footerGlow {
+    from {
+        text-shadow: 0 0 2px #fff;
+    }
+    to {
+        text-shadow: 0 0 12px #00e5ff;
+    }
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+
+    .container {
+        padding: 7px;
+        gap: 8px;
+    }
+
+    .header {
+        min-height: 75px;
+        padding: 8px;
+        gap: 10px;
+    }
+
+    .logo {
+        font-size: 25px;
+        padding-right: 10px;
+    }
+
+    .subtitle {
+        font-size: 15px;
+    }
+
+    .search-box {
+        min-height: 48px;
+        gap: 6px;
+    }
+
+    .search-input {
+        padding: 0 10px;
+        gap: 8px;
+    }
+
+    .search-input i {
+        font-size: 19px;
+    }
+
+    .search-input input {
+        font-size: 14px;
+    }
+
+    .search-btn {
+        padding: 0 12px;
+        font-size: 14px;
+    }
+
+    .table-head,
+    .table-row {
+        grid-template-columns: 48px 34% 1fr;
+    }
+
+    .table-head {
+        font-size: 15px;
+    }
+
+    .table-head div {
+        padding: 10px 3px;
+    }
+
+    .table-row {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+
+    .table-row > div {
+        padding: 8px 6px;
+    }
+
+    .serial {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+
+    .footer {
+        min-height: 48px;
+        font-size: 16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <header class="header">
+        <div class="logo">SRMS</div>
+        <div class="subtitle">
+            রেশন সফটওয়্যার এর গুরুত্বপূর্ণ অপশন
+        </div>
+    </header>
+
+    <!-- SEARCH BOX -->
+
+    <div class="search-box">
+
+        <div class="search-input">
+            <i class="fa-solid fa-magnifying-glass"></i>
+
+            <input
+                type="search"
+                id="searchInput"
+                placeholder="টেবিল সার্চ করুন... (কাজ বা বিবরণ লিখুন)"
+                autocomplete="off"
+            >
+        </div>
+
+        <button class="search-btn" id="searchBtn">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            সার্চ
+        </button>
+
+    </div>
+
+    <!-- TABLE -->
+
+    <div class="table-box">
+
+        <div class="table-head">
+            <div>নং</div>
+            <div>কাজ</div>
+            <div>বিবরণ</div>
+        </div>
+
+        <div class="scroll-area" id="optionTable"></div>
+
+    </div>
+
+    <div class="footer">
+        <span>যোগাযোগঃ- 01754-604359</span>
+    </div>
+
+</div>
+
+<script>
+
+/* OPTIONS DATA */
+
+const allOptions = [
+
+{
+work:"নতুন সদস্য এড",
+details:"রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS)"
+},
+{
+work:"রেশনির ব্যক্তিগত তথ্য যাচাই",
+details:"রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS)"
+},
+{
+work:"রেশনির তথ্য আপডেট যাচাই",
+details:"রেশনি ➡️ রেশনির তথ্য আপডেট ইতিহাস তালিকা ➡️ অনুমোদন না থাকলে অনুমোদন করুন।"
+},
+{
+work:"রেশন ভাউচার",
+details:"অপারেশন ➡️ রেশন ইনভয়েস"
+},
+{
+work:"যাদের রেশন ভাউচার কাটা হয়েছে",
+details:"অপারেশন ➡️ ইনভয়েস এর লিস্ট"
+},
+{
+work:"কারা এখনো ভাউচার কাটেনি",
+details:"অপারেশন ➡️ রেশন গ্রহণকারীদের তালিকা"
+},
+{
+work:"সকল রেশন ভাউচার কাটার পরে রেশন ডেলিভারি",
+details:"অপারেশন ➡️ রেশন ডেলিভারি"
+},
+{
+work:"ফ্রী মিল অ্যাড",
+details:"অপারেশন ➡️ ফ্রী মিল ➡️ মেস সিলেক্ট করে দিন সংখ্যা দিন। জ্বালানি কার্ড দর্শনে টিক দিবেন না। ➡️ হিসাব করুন ➡️ সেভ করুন ➡️ নিচে তালিকাতে যেয়ে অনুমোদন করুন।"
+},
+{
+work:"নতুন রেশন ক্রয়",
+details:"স্টক ➡️ পণ্য ক্রয়"
+},
+{
+work:"রেশন ক্রয়ের তালিকা",
+details:"স্টক ➡️ ক্রয়ের তালিকা"
+},
+{
+work:"রেশন ক্রয়ের আপডেট",
+details:"স্টক ➡️ স্টক আপডেট"
+},
+{
+work:"রেশনের সংক্ষিপ্ত তথ্য",
+details:"রিপোর্ট ➡️ Quick রিপোর্ট"
+},
+{
+work:"রেশনের বিস্তারিত তথ্য",
+details:"রিপোর্ট ➡️ PDF রিপোর্ট"
+},
+{
+work:"বাহিনী ও রেশন ইউনিটের হিসাব",
+details:"রিপোর্ট ➡️ রেশনের সারসংক্ষেপ"
+},
+{
+work:"বাহিনী ও রেশন ইউনিটের হিসাব",
+details:"রিপোর্ট ➡️ রেশনের সারসংক্ষেপ"
+},
+{
+work:"প্রতি মাসে রেশন ইউনিটের হিসাব",
+details:"রিপোর্ট ➡️ PDF রিপোর্ট ➡️ মেস ভিত্তিক রেশন ইনভয়েস রিপোর্ট"
+},
+{
+work:"প্রতি মাসে রেশনের মোট টাকার হিসাব",
+details:"রিপোর্ট ➡️ PDF রিপোর্ট ➡️ রেশনি ভিত্তিক সংক্ষিপ্ত ইনভয়েস রিপোর্ট"
+},
+{
+work:"কোন তারিখে কত জনের রেশন ভাউচার কাটা হয়েছে",
+details:"রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ রেশন ইস্যুর তালিকা"
+},
+{
+work:"পদবি অনুযায়ী রেশন ইউনিটের হিসাব",
+details:"রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ"
+},
+{
+work:"পদবি অনুযায়ী রেশন ইউনিটের বিস্তারিত হিসাব",
+details:"রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ"
+},
+{
+work:"পদবি অনুযায়ী রেশন ইউনিটের সংক্ষিপ্ত হিসাব",
+details:"রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ 2"
+},
+{
+work:"রেশন ক্রায়ের মালিকের তথ্য পরিবর্তন",
+details:"এডমিন ➡️ সরবরাহকারী ➡️ তালিকাতে চান ➡️ সংশোধন"
+},
+{
+work:"ম্যাচ ম্যানেজারের নাম পরিবর্তন",
+details:"এডমিন ➡️ মেস তথ্য ➡️ সংশোধন"
+},
+{
+work:"রেশন কর্তন হলে প্রথম কাজ",
+details:"এডমিন ➡️ পণ্যের মূল্য সেটাপ ➡️ যে মাসের রেশন কর্তন হবে সে মাসের পণ্যের কেজি দর বসাতে হবে। ➡️ সেভ করুন"
+},
+{
+work:"রেশন কর্তন হলে দ্বিতীয় কাজ",
+details:"বকেয়া/কর্তন ➡️ রেশন কর্তন ➡️ রেশনি নম্বর দিয়ে খুঁজুন ➡️ উপরের তথ্য পূরণ করে আগে হিসাব করুন ➡️ তারপর নিচের তথ্য পূরণ করে সেভ করুন"
+},
+{
+work:"রেশন কর্তন হলে শেষ কাজ",
+details:"বকেয়া/কর্তনের লিস্ট ➡️ কর্তনকারীর নাম অনুযায়ী আপডেট ও অনুমোদন করুন"
+},
+{
+work:"রেশন স্থগিত ও সচল হলে",
+details:"রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS) ➡️ ব্যক্তিগত রেজিঃ নাম্বার দিয়ে খুঁজুন ➡️ একবারের নিচে রেশন স্থগিত বা রেশন সচল অপশনে ক্লিক করুন। ➡️ কি কারনে রেশন স্থগিত বা রেশন সচল হবে তার কারণ দিন। ➡️ সেভ করুন ➡️ অনুমোদন করুন"
+}
+
+];
+
+
+/* ELEMENTS */
+
+const optionTable = document.getElementById("optionTable");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
+
+
+/* HIGHLIGHT TEXT */
+
+function highlightText(text, query) {
+
+    if (!query) {
+        return document.createTextNode(text);
+    }
+
+    const fragment = document.createDocumentFragment();
+
+    const lowerText = text.toLocaleLowerCase();
+    const lowerQuery = query.toLocaleLowerCase();
+
+    let start = 0;
+    let index;
+
+    while ((index = lowerText.indexOf(lowerQuery, start)) !== -1) {
+
+        // মিলের আগের লেখা
+        fragment.appendChild(
+            document.createTextNode(text.substring(start, index))
+        );
+
+        // হলুদ হাইলাইট
+        const mark = document.createElement("mark");
+        mark.textContent = text.substring(index, index + query.length);
+
+        fragment.appendChild(mark);
+
+        start = index + query.length;
+    }
+
+    // বাকি লেখা
+    fragment.appendChild(
+        document.createTextNode(text.substring(start))
+    );
+
+    return fragment;
+}
+
+
+/* DISPLAY OPTIONS + SEARCH */
+
+function renderOptions() {
+
+    optionTable.innerHTML = "";
+
+    const query = searchInput.value.trim();
+
+    const filteredOptions = allOptions
+        .map((item, index) => ({
+            ...item,
+            originalIndex: index
+        }))
+        .filter(item => {
+
+            return (
+                item.work.toLocaleLowerCase().includes(query.toLocaleLowerCase()) ||
+                item.details.toLocaleLowerCase().includes(query.toLocaleLowerCase())
+            );
+
+        });
+
+    // কোনো তথ্য না পেলে
+    if (filteredOptions.length === 0) {
+
+        const message = document.createElement("div");
+        message.className = "no-result";
+        message.textContent = "দুঃখিত! কোনো তথ্য খুঁজে পাওয়া যায়নি।";
+
+        optionTable.appendChild(message);
+        return;
+    }
+
+    filteredOptions.forEach(item => {
+
+        const row = document.createElement("div");
+        row.className = "table-row";
+
+        // SERIAL
+        const serialCell = document.createElement("div");
+
+        const serial = document.createElement("span");
+        serial.className = "serial";
+
+        serial.textContent =
+            (item.originalIndex + 1).toLocaleString("bn-BD");
+
+        serialCell.appendChild(serial);
+
+        // WORK
+        const workCell = document.createElement("div");
+        workCell.appendChild(
+            highlightText(item.work, query)
+        );
+
+        // DETAILS
+        const detailsCell = document.createElement("div");
+        detailsCell.appendChild(
+            highlightText(item.details, query)
+        );
+
+        row.appendChild(serialCell);
+        row.appendChild(workCell);
+        row.appendChild(detailsCell);
+
+        optionTable.appendChild(row);
+
+    });
+
+}
+
+
+/* LIVE SEARCH */
+
+searchInput.addEventListener("input", renderOptions);
+
+
+/* SEARCH BUTTON */
+
+searchBtn.addEventListener("click", renderOptions);
+
+
+/* ENTER KEY */
+
+searchInput.addEventListener("keydown", function(e) {
+
+    if (e.key === "Enter") {
+        renderOptions();
+        searchInput.blur();
+    }
+
+});
+
+
+/* INITIAL DISPLAY */
+
+renderOptions();
+
+</script>
+
+</body>
+</html>
