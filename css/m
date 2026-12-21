@@ -234,7 +234,7 @@ td input {
     padding: 4px;
   }
 
-  .total {
+  /*.total {
     flex-direction: column;
     gap: 7px;
   }
@@ -242,5 +242,21 @@ td input {
   .total-value {
     width: 100%;
     min-width: 0;
+  }*/
+
+  .total {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    font-size: 19px;
+  }
+
+  .total-value {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    padding: 8px 10px;
   }
 }
