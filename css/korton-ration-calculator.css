@@ -102,7 +102,7 @@ table {
 th {
   background-color: rgba(0, 0, 0, 0.7);
   color: white;
-  font-size: clamp(15px, 2.2vw, 23px);
+  font-size: clamp(15px, 2.2vw, 20px);
   padding: 11px 8px;
   backdrop-filter: blur(3);
 }
@@ -110,7 +110,7 @@ th {
 td {
   border-top: 1px solid #d2e8fc;
   padding: 9px 10px;
-  font-size: clamp(17px, 2.5vw, 24px);
+  font-size: clamp(17px, 2.5vw, 20px);
   text-shadow: 1px 1px 5px white;
 }
 
