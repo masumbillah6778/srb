@@ -200,11 +200,11 @@ td input {
   }
 
   label {
-    font-size: 15px;
+    font-size: 10px;
   }
 
   input, select {
-    font-size: 15px;
+    font-size: 10px;
   }
   
   table {
@@ -213,40 +213,40 @@ td input {
 
   th:nth-child(1) {
     width: 50px;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   th:nth-child(2) {
     width: 50px;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   th:nth-child(3) {
     width: 50px;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   th:nth-child(4) {
     width: 70px;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   .qty {
     width: 70px;
     padding: 4px;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   .price {
     width: 70px;
     padding: 4px;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   .amount {
     width: 70px;
     padding: 4px;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   .total {
@@ -255,7 +255,7 @@ td input {
     align-items: center;
     gap: 8px;
     white-space: nowrap;
-    font-size: 15px;
+    font-size: 10px;
   }
 
   .total-value {
