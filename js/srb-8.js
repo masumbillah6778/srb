@@ -12,7 +12,7 @@
       { title: "CRMS এর গুরুত্বপূর্ণ অপশন", url: "https://masumbillah6778.github.io/srb/html/crms-important-tips.html", theme: "orange", icon: "users" },
       { title: "আপডেট চলছে", url: "#", theme: "teal", icon: "download" },
       { title: "আপডেট চলছে", url: "#", theme: "royal", icon: "globe" },
-      { title: "আপডেট চলছে", url: "#", theme: "pink", icon: "mail" },
+      { title: "CRMS", url: "http://ration.police.gov.bd/Login", theme: "pink", icon: "mail" },
       { title: "যোগাযোগ করুন", url: "tel:+8801754604359", theme: "violet", icon: "phone" }
     ];
 
