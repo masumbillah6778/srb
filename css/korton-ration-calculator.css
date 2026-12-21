@@ -198,6 +198,14 @@ td input {
   h1 {
     font-size: 20px;
   }
+
+  label {
+    font-size: 15px;
+  }
+
+  input, select {
+    font-size: 15px;
+  }
   
   table {
     min-width: 300px;
