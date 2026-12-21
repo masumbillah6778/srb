@@ -16,198 +16,293 @@
     <link rel="icon" type="image/x-icon" href="https://masumbillah6778.github.io/images/icon/music-icon1.png">
     <title> SRMS </title>
     <link rel="stylesheet" href="https://masumbillah6778.github.io/srb/css/crms-important-tips.css">
-</head>
+  </head>
 
-<body>
-
-<div class="container">
-
-    <header class="header">
+  <body>
+    <div class="container">
+      <header class="header">
         <div class="logo">SRMS</div>
+        <div class="subtitle">রেশন সফটওয়্যার এর গুরুত্বপূর্ণ অপশন</div>
+      </header>
 
-        <div class="subtitle">
-            রেশন সফটওয়্যার এর গুরুত্বপূর্ণ অপশন
+      <!-- SEARCH BOX -->
+
+      <div class="search-box">
+        <div class="search-input">
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="টেবিল সার্চ করুন... (কাজ বা বিবরণ লিখুন)"
+            autocomplete="off"
+          />
         </div>
-    </header>
 
-    <div class="table-box">
+        <button class="search-btn" id="searchBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          সার্চ
+        </button>
+      </div>
 
-        <!-- FIXED HEADER -->
+      <!-- TABLE -->
 
+      <div class="table-box">
         <div class="table-head">
-            <div>নং</div>
-            <div>কাজ</div>
-            <div>বিবরণ</div>
+          <div>নং</div>
+          <div>কাজ</div>
+          <div>বিবরণ</div>
         </div>
 
-        <!-- SCROLL AREA -->
+        <div class="scroll-area" id="optionTable"></div>
+      </div>
 
-        <div class="scroll-area" id="optionTable">
-        </div>
-
+      <div class="footer">
+        <span>যোগাযোগঃ- 01754-604359</span>
+      </div>
     </div>
 
-    <div class="footer"><span> যোগাযোগঃ- 01754-604359 </span></div>
+    <script>
+      /* OPTIONS DATA */
 
-</div>
+      let allOptions = [
+        {
+          work: "নতুন সদস্য এড",
+          details: "রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS)",
+        },
+        {
+          work: "রেশনির ব্যক্তিগত তথ্য যাচাই",
+          details: "রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS)",
+        },
+        {
+          work: "রেশনির তথ্য আপডেট যাচাই",
+          details: "রেশনি ➡️ রেশনির তথ্য আপডেট ইতিহাস তালিকা ➡️ অনুমোদন না থাকলে অনুমোদন করুন।",
+        },
+        {
+          work: "রেশন ভাউচার",
+          details: "অপারেশন ➡️ রেশন ইনভয়েস",
+        },
+        {
+          work: "যাদের রেশন ভাউচার কাটা হয়েছে",
+          details: "অপারেশন ➡️ ইনভয়েস এর লিস্ট",
+        },
+        {
+          work: "কারা এখনো ভাউচার কাটেনি",
+          details: "অপারেশন ➡️ রেশন গ্রহণকারীদের তালিকা",
+        },
+        {
+          work: "সকল রেশন ভাউচার কাটার পরে রেশন ডেলিভারি",
+          details: "অপারেশন ➡️ রেশন ডেলিভারি",
+        },
+        {
+          work: "ফ্রী মিল অ্যাড",
+          details: "অপারেশন ➡️ ফ্রী মিল ➡️ মেস সিলেট করে দিন সংখ্যা দিন। জ্বালানি কার্ড দর্শনে টিক দিবেন না। ➡️ হিসাব করুন ➡️ সেভ করুন ➡️ নিচে তালিকাতে যেয়ে অনুমোদন করুন।",
+        },
+        {
+          work: "নতুন রেশন ক্রয়",
+          details: "স্টক ➡️ পণ্য ক্রয়",
+        },
+        {
+          work: "রেশন ক্রয়ের তালিকা",
+          details: "স্টক ➡️ ক্রয়ের তালিকা",
+        },
+        {
+          work: "রেশন ক্রয়ের আপডেট",
+          details: "স্টক ➡️ স্টক আপডেট",
+        },
+        {
+          work: "রেশনের সংক্ষিপ্ত তথ্য",
+          details: "রিপোর্ট ➡️ Quick রিপোর্ট",
+        },
+        {
+          work: "রেশনের বিস্তারিত তথ্য",
+          details: "রিপোর্ট ➡️ PDF রিপোর্ট",
+        },
+        {
+          work: "বাহিনী ও রেশন ইউনিটের হিসাব",
+          details: "রিপোর্ট ➡️ রেশনের সারসংক্ষেপ",
+        },
+        {
+          work: "বাহিনী ও রেশন ইউনিটের হিসাব",
+          details: "রিপোর্ট ➡️ রেশনের সারসংক্ষেপ",
+        },
+        {
+          work: "প্রতি মাসে রেশন ইউনিটের হিসাব",
+          details: "রিপোর্ট ➡️ PDF রিপোর্ট ➡️ মেস ভিত্তিক রেশন ইনভয়েস রিপোর্ট",
+        },
+        {
+          work: "প্রতি মাসে রেশনের মোট টাকার হিসাব",
+          details: "রিপোর্ট ➡️ PDF রিপোর্ট ➡️ রেশনী ভিত্তিক সংক্ষিপ্ত ইনভয়েস রিপোর্ট",
+        },
+        {
+          work: "কোন তারিখে কত জনের রেশন ভাউচার কাটা হয়েছে",
+          details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ রেশন ইস্যুর তালিকা",
+        },
+        {
+          work: "পদবি অনুযায়ী রেশন ইউনিটের হিসাব",
+          details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ",
+        },,
+        {
+          work: "পদবি অনুযায়ী রেশন ইউনিটের বিস্তারিত হিসাব",
+          details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ",
+        },
+        {
+          work: "পদবি অনুযায়ী রেশন ইউনিটের সংক্ষিপ্ত হিসাব",
+          details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ 2",
+        },
+        {
+          work: "রেশন ক্রায়ের মালিকের তথ্য পরিবর্তন",
+          details: "এডমিন ➡️ সরবরাহকারী ➡️ তালিকাতে চান ➡️ সংশোধন",
+        },
+        {
+          work: "ম্যাচ ম্যানেজারের নাম পরিবর্তন",
+          details: "এডমিন ➡️ মেস তথ্য ➡️ সংশোধন",
+        },
+        {
+          work: "রেশন কর্তন হলে প্রথম কাজ",
+          details: "এডমিন ➡️ পণ্যের মূল্য সেটাপ ➡️ যে মাসের রেশন কর্তন হবে সে মাসের পণ্যের কেজি দর বসাতে হবে। ➡️ সেভ করুন",
+        },
+        {
+          work: "রেশন কর্তন হলে দ্বিতীয় কাজ",
+          details: "বকেয়া/কর্তন ➡️ রেশন কর্তন ➡️ রেশনি নম্বর দিয়ে খুঁজুন ➡️ উপরের তথ্য পূরণ করে আগে হিসাব করুন ➡️ তারপর নিচের তথ্য পূরণ করে সেভ করুন",
+        },
+        {
+          work: "রেশন কর্তন হলে শেষ কাজ",
+          details: "বকেয়া/কর্তন ➡️ বকেয়া/কর্তনের লিস্ট ➡️ কর্তনকারীর নাম অনুযায়ী আপডেট ও অনুমোদন করুন",
+        },
+        {
+          work: "রেশন স্থগিত ও সচল হলে",
+          details: "রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS) ➡️ ব্যক্তিগত রেজিঃ নাম্বার দিয়ে খুজুন ➡️ একবারের নিচে রেশন স্থগিত বা রেশন সচল অপশনে ক্লিক করুন। ➡️ কি কারনে রেশন স্থগিত বা রেশন সচল হবে তার কারন দিন। ➡️ সেভ করুন ➡️ অনুমোদন করুন",
+        }
+      ];
 
-<script>
+      /* ELEMENTS */
 
-/* OPTIONS DATA */
+      const optionTable = document.getElementById("optionTable");
+      const searchInput = document.getElementById("searchInput");
+      const searchBtn = document.getElementById("searchBtn");
 
-let allOptions = [
+      /* HIGHLIGHT TEXT */
 
-    {
-        work: "নতুন সদস্য এড",
-        details: "রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS)",
-    },
-    {
-        work: "রেশনির ব্যক্তিগত তথ্য যাচাই",
-        details: "রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS)",
-    },
-    {
-        work: "রেশনির তথ্য আপডেট যাচাই",
-        details: "রেশনি ➡️ রেশনির তথ্য আপডেট ইতিহাস তালিকা ➡️ অনুমোদন না থাকলে অনুমোদন করুন।",
-    },
-    {
-        work: "রেশন ভাউচার",
-        details: "অপারেশন ➡️ রেশন ইনভয়েস",
-    },
-    {
-        work: "যাদের রেশন ভাউচার কাটা হয়েছে",
-        details: "অপারেশন ➡️ ইনভয়েস এর লিস্ট",
-    },
-    {
-        work: "কারা এখনো ভাউচার কাটেনি",
-        details: "অপারেশন ➡️ রেশন গ্রহণকারীদের তালিকা",
-    },
-    {
-        work: "সকল রেশন ভাউচার কাটার পরে রেশন ডেলিভারি",
-        details: "অপারেশন ➡️ রেশন ডেলিভারি",
-    },
-    {
-        work: "ফ্রী মিল অ্যাড",
-        details: "অপারেশন ➡️ ফ্রী মিল ➡️ মেস সিলেট করে দিন সংখ্যা দিন। জ্বালানি কার্ড দর্শনে টিক দিবেন না। ➡️ হিসাব করুন ➡️ সেভ করুন ➡️ নিচে তালিকাতে যেয়ে অনুমোদন করুন।",
-    },
-    {
-        work: "নতুন রেশন ক্রয়",
-        details: "স্টক ➡️ পণ্য ক্রয়",
-    },
-    {
-        work: "রেশন ক্রয়ের তালিকা",
-        details: "স্টক ➡️ ক্রয়ের তালিকা",
-    },
-    {
-        work: "রেশন ক্রয়ের আপডেট",
-        details: "স্টক ➡️ স্টক আপডেট",
-    },
-    {
-        work: "রেশনের সংক্ষিপ্ত তথ্য",
-        details: "রিপোর্ট ➡️ Quick রিপোর্ট",
-    },
-    {
-        work: "রেশনের বিস্তারিত তথ্য",
-        details: "রিপোর্ট ➡️ PDF রিপোর্ট",
-    },
-    {
-        work: "বাহিনী ও রেশন ইউনিটের হিসাব",
-        details: "রিপোর্ট ➡️ রেশনের সারসংক্ষেপ",
-    },
-    {
-        work: "বাহিনী ও রেশন ইউনিটের হিসাব",
-        details: "রিপোর্ট ➡️ রেশনের সারসংক্ষেপ",
-    },
-    {
-        work: "প্রতি মাসে রেশন ইউনিটের হিসাব",
-        details: "রিপোর্ট ➡️ PDF রিপোর্ট ➡️ মেস ভিত্তিক রেশন ইনভয়েস রিপোর্ট",
-    },
-    {
-        work: "প্রতি মাসে রেশনের মোট টাকার হিসাব",
-        details: "রিপোর্ট ➡️ PDF রিপোর্ট ➡️ রেশনী ভিত্তিক সংক্ষিপ্ত ইনভয়েস রিপোর্ট",
-    },
-    {
-        work: "কোন তারিখে কত জনের রেশন ভাউচার কাটা হয়েছে",
-        details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ রেশন ইস্যুর তালিকা",
-    },
-    {
-        work: "পদবি অনুযায়ী রেশন ইউনিটের হিসাব",
-        details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ",
-    },,
-    {
-        work: "পদবি অনুযায়ী রেশন ইউনিটের বিস্তারিত হিসাব",
-        details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ",
-    },
-    {
-        work: "পদবি অনুযায়ী রেশন ইউনিটের সংক্ষিপ্ত হিসাব",
-        details: "রিপোর্ট ➡️ Quick রিপোর্ট ➡️ তারিখ সেট করে, ➡️ ইনভয়েসের সারসংক্ষেপ 2",
-    },
-    {
-        work: "রেশন ক্রায়ের মালিকের তথ্য পরিবর্তন",
-        details: "এডমিন ➡️ সরবরাহকারী ➡️ তালিকাতে চান ➡️ সংশোধন",
-    },
-    {
-        work: "ম্যাচ ম্যানেজারের নাম পরিবর্তন",
-        details: "এডমিন ➡️ মেস তথ্য ➡️ সংশোধন",
-    },
-    {
-        work: "রেশন কর্তন হলে প্রথম কাজ",
-        details: "এডমিন ➡️ পণ্যের মূল্য সেটাপ ➡️ যে মাসের রেশন কর্তন হবে সে মাসের পণ্যের কেজি দর বসাতে হবে। ➡️ সেভ করুন",
-    },
-    {
-        work: "রেশন কর্তন হলে দ্বিতীয় কাজ",
-        details: "বকেয়া/কর্তন ➡️ রেশন কর্তন ➡️ রেশনি নম্বর দিয়ে খুঁজুন ➡️ উপরের তথ্য পূরণ করে আগে হিসাব করুন ➡️ তারপর নিচের তথ্য পূরণ করে সেভ করুন",
-    },
-    {
-        work: "রেশন কর্তন হলে শেষ কাজ",
-        details: "বকেয়া/কর্তন ➡️ বকেয়া/কর্তনের লিস্ট ➡️ কর্তনকারীর নাম অনুযায়ী আপডেট ও অনুমোদন করুন",
-    },
-    {
-        work: "রেশন স্থগিত ও সচল হলে",
-        details: "রেশনি ➡️ পুলিশ সদস্য হলে ➡️ পুলিশ তথ্য (PIMS)। আর অন্যান্য বাহিনীর সদস্য হলে ➡️ রেশনি তথ্য (Non-PIMS) ➡️ ব্যক্তিগত রেজিঃ নাম্বার দিয়ে খুজুন ➡️ একবারের নিচে রেশন স্থগিত বা রেশন সচল অপশনে ক্লিক করুন। ➡️ কি কারনে রেশন স্থগিত বা রেশন সচল হবে তার কারন দিন। ➡️ সেভ করুন ➡️ অনুমোদন করুন",
-    }
-];
+      function highlightText(text, query) {
+        if (!query) {
+          return document.createTextNode(text);
+        }
 
+        const fragment = document.createDocumentFragment();
 
-/* DISPLAY OPTIONS */
+        const lowerText = text.toLocaleLowerCase();
+        const lowerQuery = query.toLocaleLowerCase();
 
-const optionTable = document.getElementById("optionTable");
+        let start = 0;
+        let index;
 
-function renderOptions() {
+        while ((index = lowerText.indexOf(lowerQuery, start)) !== -1) {
+          // মিলের আগের লেখা
+          fragment.appendChild(
+            document.createTextNode(text.substring(start, index)),
+          );
 
-    optionTable.innerHTML = "";
+          // হলুদ হাইলাইট
+          const mark = document.createElement("mark");
+          mark.textContent = text.substring(index, index + query.length);
 
-    allOptions.forEach((item, index) => {
+          fragment.appendChild(mark);
 
-        const row = document.createElement("div");
-        row.className = "table-row";
+          start = index + query.length;
+        }
 
-        const serialCell = document.createElement("div");
+        // বাকি লেখা
+        fragment.appendChild(document.createTextNode(text.substring(start)));
 
-        const serial = document.createElement("span");
-        serial.className = "serial";
-        serial.textContent = (index + 1).toLocaleString('bn-BD');
+        return fragment;
+      }
 
-        serialCell.appendChild(serial);
+      /* DISPLAY OPTIONS + SEARCH */
 
-        const workCell = document.createElement("div");
-        workCell.textContent = item.work;
+      function renderOptions() {
+        optionTable.innerHTML = "";
 
-        const detailsCell = document.createElement("div");
-        detailsCell.textContent = item.details;
+        const query = searchInput.value.trim();
 
-        row.appendChild(serialCell);
-        row.appendChild(workCell);
-        row.appendChild(detailsCell);
+        const filteredOptions = allOptions
+          .map((item, index) => ({
+            ...item,
+            originalIndex: index,
+          }))
+          .filter((item) => {
+            return (
+              item.work
+                .toLocaleLowerCase()
+                .includes(query.toLocaleLowerCase()) ||
+              item.details
+                .toLocaleLowerCase()
+                .includes(query.toLocaleLowerCase())
+            );
+          });
 
-        optionTable.appendChild(row);
+        // কোনো তথ্য না পেলে
+        if (filteredOptions.length === 0) {
+          const message = document.createElement("div");
+          message.className = "no-result";
+          message.textContent = "দুঃখিত! কোনো তথ্য খুঁজে পাওয়া যায়নি।";
 
-    });
+          optionTable.appendChild(message);
+          return;
+        }
 
-}
+        filteredOptions.forEach((item) => {
+          const row = document.createElement("div");
+          row.className = "table-row";
 
-renderOptions();
+          // SERIAL
+          const serialCell = document.createElement("div");
 
-</script>
+          const serial = document.createElement("span");
+          serial.className = "serial";
 
-</body>
+          serial.textContent = (item.originalIndex + 1).toLocaleString("bn-BD");
+
+          serialCell.appendChild(serial);
+
+          // WORK
+          const workCell = document.createElement("div");
+          workCell.appendChild(highlightText(item.work, query));
+
+          // DETAILS
+          const detailsCell = document.createElement("div");
+          detailsCell.appendChild(highlightText(item.details, query));
+
+          row.appendChild(serialCell);
+          row.appendChild(workCell);
+          row.appendChild(detailsCell);
+
+          optionTable.appendChild(row);
+        });
+      }
+
+      /* LIVE SEARCH */
+
+      searchInput.addEventListener("input", renderOptions);
+
+      /* SEARCH BUTTON */
+
+      searchBtn.addEventListener("click", renderOptions);
+
+      /* ENTER KEY */
+
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          renderOptions();
+          searchInput.blur();
+        }
+      });
+
+      /* INITIAL DISPLAY */
+
+      renderOptions();
+    </script>
+
+    <script src="#"></script>
+  </body>
 </html>
