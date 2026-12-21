@@ -196,7 +196,7 @@ td input {
   }
 
   h1 {
-    font-size: 28px;
+    font-size: 20px;
   }
   
   table {
@@ -233,16 +233,6 @@ td input {
     width: 70px;
     padding: 4px;
   }
-
-  /*.total {
-    flex-direction: column;
-    gap: 7px;
-  }
-
-  .total-value {
-    width: 100%;
-    min-width: 0;
-  }*/
 
   .total {
     flex-direction: row;
